@@ -2,44 +2,49 @@
 pipeline {
     agent any
 
-    stages {
+    tools {
+        nodejs 'NodeJS-24'
+    }
 
+    stages {
         stage('Initialize') {
             steps {
-                echo 'Starting DevSecOps CI/CD pipeline'
-                echo "Build Number: ${env.BUILD_NUMBER}"
+                echo 'Starting DevSecOps CI pipeline'
+
+                sh 'node --version'
+                sh 'npm --version'
             }
         }
 
         stage('Checkout') {
             steps {
-                echo 'Repository successfully checked out'
+                echo 'Source code is checked out from GitHub'
                 sh 'git rev-parse --short HEAD'
             }
         }
 
-        stage('Build') {
+        stage('Install Dependencies') {
             steps {
-                echo 'Preparing Node.js application'
-                sh 'ls -la'
-                sh 'ls -la src'
+                echo 'Installing project dependencies'
+                sh 'npm ci'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Automated tests will be configured next'
+                echo 'Running automated tests'
+                sh 'npm test'
             }
         }
     }
 
     post {
         success {
-            echo 'CI pipeline completed successfully'
+            echo 'CI pipeline completed successfully!'
         }
 
         failure {
-            echo 'CI pipeline failed'
+            echo 'CI pipeline failed. Check the logs.'
         }
 
         always {
