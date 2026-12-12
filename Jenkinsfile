@@ -30,6 +30,14 @@ pipeline {
             }
         }
 
+        stage('Dependency Security Scan') {
+            steps {
+                echo 'Scanning dependencies for known vulnerabilities'
+                sh 'npm audit --audit-level=high'
+            }
+        }
+
+
         stage('Test') {
             steps {
                 echo 'Running automated tests'
